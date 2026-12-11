@@ -1,0 +1,25 @@
+Render Logs — library-api
+https://dashboard.render.com/web/srv-dcdttdt9fdbs73asjrq0
+Exported: 2026-12-11 16:40:39 +05
+
+16:31:44  POST   /api/auth/register/                201      33  curl/8.7.1
+16:31:47  GET    /api/health/                       200      31  Render/1.0
+16:31:50  POST   /api/auth/token/                   200     489  curl/8.7.1
+16:31:51  POST   /api/authors/                      201     149  curl/8.7.1
+16:31:51  POST   /api/books/                        201     128  curl/8.7.1
+16:31:52  GET    /api/books/                        200     130  curl/8.7.1
+16:31:53  POST   /api/authors/                      401      82  curl/8.7.1
+16:32:01  GET    /admin/login/                      200    4456  curl/8.7.1
+16:32:08  POST   /admin/login/                      302       0  curl/8.7.1
+16:32:09  GET    /admin/                            200    8396  curl/8.7.1
+16:32:09  GET    /admin/library/author/             200   11600  curl/8.7.1
+16:32:10  GET    /admin/library/book/               200   11979  curl/8.7.1
+16:34:50  HEAD   /                                  301       0  Go-http-client/1.1
+16:34:53  ==> Your service is live [LIVE]
+16:34:53  ==> Available at your primary URL https://library-api-abmx.onrender.com
+16:34:54  GET    /                                  302       0  Go-http-client/2.0
+16:34:54  GET    /api/docs/                         200    4666  Go-http-client/2.0
+16:35:14  GET    /api/books/                        200     130  curl/8.7.1
+16:35:14  GET    /api/docs/                         200    4666  curl/8.7.1
+16:35:15  GET    /admin/                            302       0  curl/8.7.1
+16:35:17  GET    /api/does-not-exist/               404     179  curl/8.7.1

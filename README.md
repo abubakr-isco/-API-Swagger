@@ -166,6 +166,15 @@ python manage.py ensure_superuser
    запросы к API.
 5. Сделайте `git push` — Render пересоберёт сервис автоматически.
 
+## Логи Render
+
+Gunicorn запускается с `--access-logfile -`, поэтому в **Render → Logs** видны
+все запросы к API. Реальный экспорт логов после деплоя:
+
+![Render logs](docs/render-logs.png)
+
+Текстовая версия: [docs/render-logs.txt](docs/render-logs.txt).
+
 ## Структура проекта
 
 ```text
