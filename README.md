@@ -1,6 +1,6 @@
 # Библиотека API — Django REST Framework
 
-[![Live API](https://img.shields.io/badge/Live%20API-Swagger-46E3B7?logo=render&logoColor=white)](https://library-api.onrender.com/api/docs/)
+[![Live API](https://img.shields.io/badge/Live%20API-Swagger-46E3B7?logo=render&logoColor=white)](https://library-api-abmx.onrender.com/api/docs/)
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
 
@@ -8,10 +8,10 @@
 документацией OpenAPI. Проект подготовлен к production-деплою на Render:
 PostgreSQL, Gunicorn, WhiteNoise, CORS и переменные окружения.
 
-- **Живой проект:** <https://library-api.onrender.com/api/docs/>
+- **Живой проект:** <https://library-api-abmx.onrender.com/api/docs/>
 - **GitHub:** <https://github.com/abubakr-isco/-API-Swagger>
-- **Админка:** <https://library-api.onrender.com/admin/>
-- **Проверка здоровья:** <https://library-api.onrender.com/api/health/>
+- **Админка:** <https://library-api-abmx.onrender.com/admin/>
+- **Проверка здоровья:** <https://library-api-abmx.onrender.com/api/health/>
 
 > Бесплатный web-сервис Render засыпает после простоя. Первый запрос может занять
 > 30–60 секунд — это нормально.
@@ -63,7 +63,7 @@ python manage.py runserver
 | `DJANGO_DEBUG` | Да | `False` на сервере, `True` локально. |
 | `DJANGO_ALLOWED_HOSTS` | Да (production) | Список хостов через запятую. Render-домен добавляется автоматически. |
 | `DATABASE_URL` | Да (production) | Строка подключения PostgreSQL. На Render передаётся из базы. |
-| `CORS_ALLOWED_ORIGINS` | Для фронтенда | Разрешённые Origin через запятую, например `https://my-frontend.vercel.app`. |
+| `CORS_ALLOWED_ORIGINS` | Для фронтенда | Разрешённые Origin через запятую. В проекте настроены `https://abubakr-isco.github.io` и `http://localhost:3000`. |
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | Для админки с другого домена | Доверенные Origin для CSRF. |
 | `DJANGO_SUPERUSER_USERNAME` | Для создания админа | Логин суперпользователя. |
 | `DJANGO_SUPERUSER_EMAIL` | Нет | Email суперпользователя. |
@@ -73,11 +73,12 @@ python manage.py runserver
 
 ## CORS
 
-По умолчанию cross-origin запросы запрещены. Чтобы разрешить конкретный
-фронтенд, задайте его Origin в `CORS_ALLOWED_ORIGINS`:
+По умолчанию cross-origin запросы запрещены. В проекте разрешены домен
+GitHub Pages `https://abubakr-isco.github.io` и локальный фронтенд
+`http://localhost:3000`:
 
 ```text
-CORS_ALLOWED_ORIGINS=https://my-frontend.vercel.app
+CORS_ALLOWED_ORIGINS=https://abubakr-isco.github.io,http://localhost:3000
 ```
 
 Несколько доменов указываются через запятую. `CORS_ALLOW_ALL_ORIGINS` выключен,
@@ -87,12 +88,12 @@ CORS_ALLOWED_ORIGINS=https://my-frontend.vercel.app
 
 ```bash
 # Должен вернуться Access-Control-Allow-Origin
-curl -i -H "Origin: https://my-frontend.vercel.app" \
-  https://library-api.onrender.com/api/health/
+curl -i -H "Origin: https://abubakr-isco.github.io" \
+  https://library-api-abmx.onrender.com/api/health/
 
 # Заголовка Access-Control-Allow-Origin быть не должно
 curl -i -H "Origin: https://evil.example" \
-  https://library-api.onrender.com/api/health/
+  https://library-api-abmx.onrender.com/api/health/
 ```
 
 ## API
@@ -109,16 +110,16 @@ curl -i -H "Origin: https://evil.example" \
 Пример защищённого запроса:
 
 ```bash
-curl -X POST https://library-api.onrender.com/api/auth/register/ \
+curl -X POST https://library-api-abmx.onrender.com/api/auth/register/ \
   -H 'Content-Type: application/json' \
   -d '{"username":"reader","password":"StrongPassword123!"}'
 
-TOKEN=$(curl -s -X POST https://library-api.onrender.com/api/auth/token/ \
+TOKEN=$(curl -s -X POST https://library-api-abmx.onrender.com/api/auth/token/ \
   -H 'Content-Type: application/json' \
   -d '{"username":"reader","password":"StrongPassword123!"}' \
   | python3 -c 'import json,sys; print(json.load(sys.stdin)["access"])')
 
-curl -X POST https://library-api.onrender.com/api/authors/ \
+curl -X POST https://library-api-abmx.onrender.com/api/authors/ \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer $TOKEN" \
   -d '{"name":"Абдулла Кадыри","biography":"Узбекский писатель."}'
